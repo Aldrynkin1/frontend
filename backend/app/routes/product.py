@@ -43,3 +43,10 @@ async def delete_product_by_id(id: int, db: AsyncSession = Depends(get_db)):
     product = await service.delete_product(id)
 
     return product
+
+@router.get('/{name}', status_code=status.HTTP_200_OK)
+async def get_product_by_name(name: str, db: AsyncSession = Depends(get_db)):
+    service = ProductService(db)
+    product = await service.get_product_by_name(name)
+
+    return product

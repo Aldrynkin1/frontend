@@ -51,3 +51,10 @@ async def update_category_by_id(id: int, new_name: str, db: AsyncSession = Depen
     category = await serv.update_category(id, new_name)
 
     return category
+
+@router.get('/{name}', status_code=status.HTTP_200_OK)
+async def get_category_by_name(name: str, db: AsyncSession = Depends(get_db)):
+    serv = CategoryService(db)
+    category = await serv.get_category_by_name(name)
+
+    return category
